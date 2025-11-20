@@ -1,0 +1,58 @@
+{
+  "Career/Employment": [
+    "career",
+    "job",
+    "industry",
+    "work",
+    "interview",
+    "internship",
+    "company",
+    "firm",
+    "resume",
+    "business",
+    "recruiting",
+    "employer",
+    "workshop",
+    "intern",
+    "employment",
+    "recruiter",
+    "network",
+    "networking",
+    "connection"
+  ],
+  "Academic/Courses": [
+    "course",
+    "class",
+    "professor",
+    "project",
+    "curriculum",
+    "academic",
+    "research",
+    "coursework",
+    "lecture",
+    "instructor",
+    "phd",
+    "assignment",
+    "homework",
+    "lab",
+    "prof",
+    "teacher",
+    "advisor",
+    "workload",
+    "paper"
+  ],
+  "Peers/CampusLife": [
+    "student",
+    "alumnus",
+    "classmate",
+    "location",
+    "peer",
+    "nationality",
+    "ranking",
+    "staff"
+  ],
+  "Financial": [
+    "tuition",
+    "money"
+  ]
+}
