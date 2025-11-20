@@ -50,6 +50,7 @@ This project follows a rigorous data science workflow:
 ├── final_topic_map.json     # JSON configuration for topic classification rules.
 ├── topic_summary.png        # Auto-generated visualization of topic distribution.
 └── README.md                # Project documentation.
+```
 
 ## Visualization Demo
 
