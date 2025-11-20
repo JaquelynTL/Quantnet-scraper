@@ -1,0 +1,10 @@
+# 忽略 Mac 系統檔
+.DS_Store
+
+# 忽略 Python 編譯暫存檔
+__pycache__/
+*.pyc
+
+# 忽略特定的驅動程式 (如果您希望別人自己下載適合的版本)
+chromedriver
+chromedriver-mac-x64/
