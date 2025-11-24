@@ -124,15 +124,42 @@ def main():
         )
         if topic_totals:
             s = pd.Series(topic_totals).sort_values(ascending=True)
-            ax = s.plot(
+            #plt.figure(figsize = (12,8))
+            
+            ax = s.plot( #畫圖
                 kind = 'barh',
                 figsize = (12,8),
-                title = 'Topic Mentions (from Top 48 Words)'
+                color = 'darkseagreen',
+                edgecolor = 'darkgreen',
+                width = 0.7,
             )
-            ax.set_xlabel('Total Mentions') #X軸
-            ax.set_ylabel('Topic')#Y軸
+
+            threshold = 500 
+            values = s.values  # 取得數據數值
+            container = ax.containers[0] # 取得長條圖物件
+
+            # 第一組：數值「大於」門檻 -> 放裡面 (Padding 用負數，靠右內縮)
+            # 我們自製一個標籤列表：符合條件的給數字，不符合的給空字串 ''
+            labels_inside = [f'{v}' if v > threshold else '' for v in values]
+            ax.bar_label(container, labels=labels_inside, label_type='edge', padding=-50, fontsize=18, fontweight = 'medium')
+            
+            # 第二組：數值「小於等於」門檻 -> 放外面 (Padding 用正數，往右延伸
+            labels_outside = [f'{v}' if v <= threshold else '' for v in values]
+            ax.bar_label(container, labels=labels_outside, label_type='edge', padding=5, fontsize=18, fontweight = 'medium')
+            
+            labels = [item.get_text() for item in ax.get_yticklabels()] #取的 y軸目前的標籤
+            wrapped_labels = [label.replace('/','/\n') for label in labels] #設定每行最多十個字元就換行
+            ax.set_yticklabels(wrapped_labels, fontsize = 20) #把換行後的標籤設回去，並放大字體
+
+            ax.set_title('Topic Mentions (from Top 48 Words)', fontsize = 24, fontweight = 'bold')
+            ax.set_xlabel('Total Mentions', fontsize = 16) #X軸
+            ax.set_ylabel('Topic', fontsize = 16)#Y軸
+            ax.tick_params(axis = 'x', labelsize = 14) #設定 x 軸刻度字體大小
+            ax.grid(axis = 'x', linestyle = '--', alpha = 0.5) #加格線
+
             plt.tight_layout() # 確保主題名稱不會被裁切
             plt.savefig(output_image_file)
+            plt.close() #關閉畫布
             print(f"Fig has been saved in '{output_image_file}'")
         else:
             print("topic_totals is empty, can't draw the fig.")
